@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:radial-gradient(circle at top,#ffb6c1,#ff69b4,#ff1493);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,.12);
+    animation:lightGlow 4s infinite alternate;
+    pointer-events:none;
+}
+
+.card{
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    width:95%;
+    max-width:420px;
+    box-shadow:0 0 40px rgba(255,20,147,.7);
+    animation:fadeIn 1.5s ease;
+    z-index:10;
+}
+
+h1,h2{color:#b3005e}
+
+button{
+    padding:12px 22px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    background:linear-gradient(135deg,#ff4d88,#ff0066);
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 0 18px rgba(255,0,102,.7);
+}
+
+button:hover{transform:scale(1.12)}
+
+.infinity{font-size:60px;color:#ff0066;animation:pulse 1s infinite alternate}
+
+.love-letter{
+    background:white;
+    padding:22px;
+    border-radius:18px;
+    color:#444;
+    animation:popup .8s ease;
+}
+
+.type-text{
+    font-size:18px;
+    line-height:1.6;
+    white-space:pre-wrap;
+}
+
+.final-text{
+    font-size:28px;
+    font-weight:bold;
+    color:#b3005e;
+    margin-top:12px;
+    animation:heartbeat 1.2s infinite, glow 2s infinite alternate;
+}
+
+.final-photo{
+    width:100%;
+    max-height:45vh;
+    object-fit: cover;
+    border-radius:18px;
+    margin-top:18px;
+    animation:photoReveal 3s ease forwards;
+    box-shadow:0 0 35px rgba(255,20,147,.9);
+}
+
+/* Floating hearts */
+.heart{
+    position:fixed;
+    font-size:20px;
+    animation:float 6s linear forwards;
+    pointer-events:none;
+}
+
+/* petals */
+.petal{
+    position:fixed;
+    top:-50px;
+    font-size:22px;
+    animation:fall linear infinite;
+}
+
+/* fireworks */
+.firework{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#fff;
+    animation:explode 1s linear forwards;
+}
+.love-letter{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;;
+}
+.type-text{
+    max-height:220px;
+    overflow: hidden;
+    text-align: center;
+}
+/* animations */
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg)}
+}
+
+@keyframes pulse{
+    from{transform:scale(1)}
+    to{transform:scale(1.4)}
+}
+
+@keyframes popup{
+    from{transform:scale(.4);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+@keyframes heartbeat{
+    0%{transform:scale(1)}
+    25%{transform:scale(1.15)}
+    50%{transform:scale(1)}
+    75%{transform:scale(1.15)}
+    100%{transform:scale(1)}
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 8px #ff4d88}
+    to{text-shadow:0 0 25px #ff0066}
+}
+
+@keyframes explode{
+    to{transform:translate(var(--x),var(--y));opacity:0}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(.9)}
+    to{opacity:1;transform:scale(1)}
+}
+
+@keyframes photoReveal{
+    from{opacity:0;transform:scale(1.3);filter:blur(8px)}
+    to{opacity:1;transform:scale(1);filter:blur(0)}
+}
+
+@keyframes float{
+    from{transform:translateY(0);opacity:1}
+    to{transform:translateY(-120vh);opacity:0}
+}
+
+@keyframes lightGlow{
+    from{opacity:.05}
+    to{opacity:.18}
+}
+
+@media(max-width:480px){
+    h1{font-size:22px}
+    h2{font-size:18px}
+    .final-text{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+<div id="app" class="card"></div>
+
+<audio id="bgm" loop>
+    <source src="Eppadi Vandhaayo Prelude.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const app=document.getElementById("app");
+const bgm=document.getElementById("bgm");
+
+const lyrics=`எப்படித் வந்தாயோ…
+புன்னகை தந்தாயோ
+எப்படித் வந்தாயோ…
+என்னையும் கொண்டாயோ
+எண்ணங்களில் எந்நேரமும்
+உன் யோசனை நானே
+தள்ளாமலே தள்ளாடுறேன் நானே
+கண்ணாடியின் பிம்பங்களில்
+நானே நீயே… 💖`;
+
+function music(){
+    bgm.play().catch(()=>{});
+    petals();
+    hearts();
+}
+
+function screen1(){
+    app.innerHTML=`
+    <h1>Are You Ready ? 💕</h1>
+    <button onclick="music();screen2()">Yes</button>
+    <button onclick="music();screen2()">No</button>
+    `;
+}
+
+function screen2(){
+    app.innerHTML=`
+    <h2>Do you know how much I love you ? 😘</h2>
+    <button onclick="infinity()">No</button>
+    `;
+}
+
+function infinity(){
+    app.innerHTML=`
+    <div class="infinity">∞</div>
+    <button onclick="screen3()">Next</button>
+    `;
+}
+
+function screen3(){
+    app.innerHTML=`
+    <h2>How Much I like you 💖</h2>
+    <button onclick="infinity2()">No</button>
+    `;
+}
+
+function infinity2(){
+    app.innerHTML=`
+    <div class="infinity">∞</div>
+    <button onclick="finalQ()">Next</button>
+    `;
+}
+
+function finalQ(){
+    app.innerHTML=`
+    <h2>Will you be my Valentine ? 💍</h2>
+    <button onclick="finalYes()">Yes</button>
+    <button onclick="finalNo()">No</button>
+    `;
+}
+
+function finalNo(){
+    alert("System unable to identify your input 😜");
+}
+
+function typeEffect(text,el){
+    let i=0;
+    const timer=setInterval(()=>{
+        el.textContent+=text.charAt(i);
+        i++;
+        if(i>=text.length) clearInterval(timer);
+    },40);
+}
+
+function finalYes(){
+    fireworks();
+    app.innerHTML=`
+    <div class="love-letter">
+        <img src="photo.jpg" class="final-photo">
+        <div id="typed" class="type-text"></div>
+        <div class="final-text">Love You AyeshaMah ❤️</div>
+    </div>
+    `;
+    typeEffect(lyrics,document.getElementById("typed"));
+}
+
+/* petals */
+function petals(){
+    setInterval(()=>{
+        const p=document.createElement("div");
+        p.className="petal";
+        p.innerHTML="🌹";
+        p.style.left=Math.random()*100+"%";
+        p.style.animationDuration=3+Math.random()*5+"s";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),8000);
+    },220);
+}
+
+function hearts(){
+    setInterval(()=>{
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"%";
+        h.style.bottom="-30px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    },350);
+}
+
+/* fireworks */
+function fireworks(){
+    setInterval(()=>{
+        for(let i=0;i<24;i++){
+            const f=document.createElement("div");
+            f.className="firework";
+            f.style.left=50+"%";
+            f.style.top=40+"%";
+            f.style.setProperty("--x",(Math.random()*350-175)+"px");
+            f.style.setProperty("--y",(Math.random()*350-175)+"px");
+            document.body.appendChild(f);
+            setTimeout(()=>f.remove(),1000);
+        }
+    },900);
+}
+
+screen1();
+</script>
+
+</body>
+</html>
